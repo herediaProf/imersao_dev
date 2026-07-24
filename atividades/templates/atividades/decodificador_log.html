@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sprint 2 - Decodificador Logarítmico & Redes Wireless</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+        padding: 20px;
+      }
+      .card {
+        background-color: #1e293b;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        max-width: 800px;
+        margin: 0 auto 20px auto;
+      }
+      h1,
+      h2 {
+        color: #38bdf8;
+        margin-top: 0;
+      }
+      .formula-box {
+        background: #020617;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #facc15;
+        margin: 15px 0;
+      }
+      .alert {
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-top: 15px;
+      }
+      .alert-success {
+        background-color: #065f46;
+        color: #34d399;
+        border: 1px solid #059669;
+      }
+      .alert-danger {
+        background-color: #881337;
+        color: #f87171;
+        border: 1px solid #dc2626;
+      }
+      input[type="number"],
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #fff;
+        margin-top: 5px;
+        box-sizing: border-box;
+      }
+      button {
+        background: #0284c7;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        width: 100%;
+        margin-top: 15px;
+      }
+      button:hover {
+        background: #0369a1;
+      }
+      .badge {
+        background: #0284c7;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🛡️ Sprint 2: Decodificador Logarítmico & Redes Wireless</h1>
+      <p>
+        <span class="badge">REDES & SEGURANÇA</span>
+        <span class="badge">MATEMÁTICA - LOGARITMOS</span>
+      </p>
+
+      <p>
+        Um sinal de rede sem fio (Wireless) sofreu perda de potência ao passar
+        por um obstáculo físico. Para interceptar e decodificar os pacotes de
+        dados, você precisa calcular a atenuação de sinal em
+        <b>decibéis (dB)</b> usando a escala logarítmica.
+      </p>
+
+      <!-- Fórmula em MathML -->
+      <div class="formula-box">
+        <h3>📐 Fórmula da Atenuação de Sinal em dB (MathML):</h3>
+        <div style="font-size: 1.3rem; color: #facc15">
+          <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+            <mrow>
+              <mi>A</mi>
+              <mo>(</mo><mi>d</mi><mi>B</mi><mo>)</mo>
+              <mo>=</mo>
+              <mn>10</mn>
+              <mo>&#x00B7;</mo>
+              <msub><mo>log</mo><mn>10</mn></msub>
+              <mfenced separators="">
+                <mfrac>
+                  <msub><mi>P</mi><mn>1</mn></msub>
+                  <msub><mi>P</mi><mn>2</mn></msub>
+                </mfrac>
+              </mfenced>
+            </mrow>
+          </math>
+        </div>
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 0">
+          💡 <i>Propriedade aplicada:</i>
+          <math xmlns="http://www.w3.org/1998/Math/MathML"
+            ><mrow
+              ><msub><mo>log</mo><mn>10</mn></msub
+              ><mo>(</mo><mi>A</mi><mo>/</mo><mi>B</mi><mo>)</mo><mo>=</mo
+              ><msub><mo>log</mo><mn>10</mn></msub
+              ><mo>(</mo><mi>A</mi><mo>)</mo><mo>-</mo
+              ><msub><mo>log</mo><mn>10</mn></msub
+              ><mo>(</mo><mi>B</mi><mo>)</mo></mrow
+            ></math
+          >
+        </p>
+      </div>
+
+      <!-- Dados do Problema -->
+      <div
+        style="
+          background-color: #0f172a;
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 15px;
+        "
+      >
+        <p>
+          <b>Potência do Transmissor (P₁):</b>
+          <span style="color: #38bdf8">{{ p1 }} mW</span>
+        </p>
+        <p>
+          <b>Potência Recebida (P₂):</b>
+          <span style="color: #38bdf8">{{ p2 }} mW</span>
+        </p>
+      </div>
+
+      <!-- Formulário de Resposta -->
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="p1" value="{{ p1 }}" />
+        <input type="hidden" name="p2" value="{{ p2 }}" />
+
+        <label><b>Qual é o valor da atenuação em dB?</b></label>
+        <input
+          type="text"
+          name="resposta"
+          placeholder="Digite o valor calculado (ex: 20)"
+          required
+        />
+
+        <button type="submit">🔑 Decodificar e Testar Sinal</button>
+      </form>
+
+      {% if mensagem %}
+      <div
+        class="alert {% if sucesso %}alert-success{% else %}alert-danger{% endif %}"
+      >
+        {{ mensagem }}
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

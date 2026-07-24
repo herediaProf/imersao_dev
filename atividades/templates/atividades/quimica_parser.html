@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sprint 3 - Sintetizador & Parser de Funções Orgânicas</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+        padding: 20px;
+      }
+      .card {
+        background-color: #1e293b;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        max-width: 800px;
+        margin: 0 auto 20px auto;
+      }
+      h1,
+      h2 {
+        color: #38bdf8;
+        margin-top: 0;
+      }
+      .badge {
+        background: #0284c7;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #fff;
+        margin: 10px 0;
+        box-sizing: border-box;
+      }
+      button {
+        background: #0284c7;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        width: 100%;
+      }
+      .res-box {
+        background: #020617;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #38bdf8;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🧪 Sprint 3: Parser de Funções Orgânicas</h1>
+      <p>
+        <span class="badge">QUÍMICA ORGÂNICA</span>
+        <span class="badge">LÓGICA DE ALGORITMOS</span>
+      </p>
+
+      <p>
+        Digite a estrutura simplificada de uma molécula (ex:
+        <code>CH3-CH2-OH</code>, <code>CH3-COOH</code>, <code>CH3-NH2</code>)
+        para o algoritmo mapear a função orgânica e o grupo funcional:
+      </p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input
+          type="text"
+          name="formula"
+          placeholder="Ex: CH3-CH2-OH"
+          value="{{ formula }}"
+          required
+        />
+        <button type="submit">🔬 Analisar Estrutura Orgânica</button>
+      </form>
+
+      {% if resultado %}
+      <div class="res-box">
+        <h2>🔬 Resultado da Análise:</h2>
+        <p>
+          <b>Função Orgânica:</b>
+          <span style="color: #facc15; font-size: 1.2rem"
+            >{{ resultado.funcao }}</span
+          >
+        </p>
+        <p><b>Grupo Funcional Mapeado:</b> {{ resultado.grupo }}</p>
+        <p>
+          <b>Classificação:</b> <span class="badge">{{ resultado.tipo }}</span>
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

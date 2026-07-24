@@ -1,0 +1,48 @@
+{% extends 'atividades/base.html' %}
+
+{% block content %}
+<div class="game-container">
+  <div class="header">
+    <h1>🎮 Jogo da Velha (Estrutura 3x3)</h1>
+    <p>Demonstração Prática de Matrizes & Loops em Django</p>
+  </div>
+
+  <div class="status-box">
+    {% if partida.finalizado %}
+      {% if partida.vencedor == 'Empate' %}
+        <span>Deu Velha! (Empate)</span>
+      {% else %}
+        🎉 Vencedor: <span>Jogador {{ partida.vencedor }}</span>
+      {% endif %}
+    {% else %}
+      Vez do Jogador: <span>{{ partida.jogador_atual }}</span>
+    {% endif %}
+  </div>
+
+  <form method="POST">
+    {% csrf_token %}
+    <div class="grid">
+      {% for linha in matriz %}
+        {% for celula in linha %}
+          <button
+            type="submit"
+            name="posicao"
+            value="{{ celula.idx }}"
+            class="cell"
+            {% if celula.valor != '.' or partida.finalizado %}disabled{% endif %}
+          >
+            {% if celula.valor != '.' %}{{ celula.valor }}{% endif %}
+          </button>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </form>
+
+  <form method="POST" style="margin-top: 20px;">
+    {% csrf_token %}
+    <button type="submit" name="reiniciar" value="true" class="btn-reset">
+      Reiniciar Jogo
+    </button>
+  </form>
+</div>
+{% endblock %}

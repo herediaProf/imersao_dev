@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Batalha Naval Cartesiana</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        background: #0f172a;
+        color: #f8fafc;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding: 20px;
+      }
+      .controls {
+        background: #1e293b;
+        padding: 15px;
+        border-radius: 8px;
+        width: fit-content;
+        margin: 0 auto 25px auto;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid #334155;
+      }
+      input {
+        width: 55px;
+        padding: 8px;
+        background: #0f172a;
+        border: 1px solid #334155;
+        color: white;
+        text-align: center;
+        border-radius: 6px;
+        font-weight: bold;
+      }
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      /* Grid em 2 colunas */
+      .game-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+        align-items: start;
+      }
+      .card {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚀 Batalha Naval no Plano Cartesiano</h1>
+    <p style="color: #94a3b8">
+      Ajuste os coeficientes da parábola $f(x) = ax^2 + bx + c$ para atingir os
+      navios!
+    </p>
+
+    <!-- Formulário que dispara o HTMX -->
+    <form
+      class="controls"
+      hx-post="{% url 'disparar_parabola' partida.id %}"
+      hx-target="#painel-jogo"
+      hx-swap="outerHTML"
+    >
+      {% csrf_token %}
+      <label>f(x) = </label>
+      <input type="number" step="0.5" name="a" value="1" /> <label>x² +</label>
+      <input type="number" step="0.5" name="b" value="0" /> <label>x +</label>
+      <input type="number" step="0.5" name="c" value="-2" />
+
+      <button type="submit">💥 Disparar Parábola</button>
+    </form>
+
+    <!-- O Container que o HTMX substitui dinamicamente -->
+    {% include "atividades/partials/tabuleiro_batalha.html" %}
+
+    <br /><br />
+    <a
+      href="{% url 'kanban' %}"
+      style="color: #38bdf8; text-decoration: none; font-weight: bold"
+      >📋 Voltar ao Quadro Kanban</a
+    >
+  </body>
+</html>

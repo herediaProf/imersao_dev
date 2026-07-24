@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sprint 3 - Simulador Termodinâmico & Carnot</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+        padding: 20px;
+      }
+      .card {
+        background-color: #1e293b;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+        max-width: 900px;
+        margin: 0 auto 20px auto;
+      }
+      h1,
+      h2 {
+        color: #38bdf8;
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .box {
+        background: #020617;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+      }
+      .badge {
+        background: #0284c7;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+      }
+      .status-pass {
+        color: #34d399;
+        font-weight: bold;
+      }
+      .status-fail {
+        color: #f87171;
+        font-weight: bold;
+      }
+      input[type="number"] {
+        width: 100px;
+        padding: 6px;
+        border-radius: 4px;
+        border: 1px solid #475569;
+        background: #0f172a;
+        color: #fff;
+      }
+      button {
+        background: #0284c7;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>⚙️ Sprint 3: Motor Termodinâmico & Ciclo de Carnot</h1>
+      <p>
+        <span class="badge">FÍSICA - TERMODINÂMICA</span>
+        <span class="badge">CASOS DE TESTE FUNCIONAL</span>
+      </p>
+
+      <!-- Fórmulas em MathML -->
+      <div class="box" style="margin-bottom: 20px">
+        <h3>📐 Leis da Termodinâmica (MathML):</h3>
+        <div
+          style="
+            font-size: 1.2rem;
+            color: #facc15;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+          "
+        >
+          <div>
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mrow
+                ><mi>&#x0394;</mi><mi>U</mi><mo>=</mo><mi>Q</mi><mo>-</mo
+                ><mi>W</mi></mrow
+              >
+            </math>
+          </div>
+          <div>
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mrow>
+                <msub><mi>&#x03B7;</mi><mtext>Carnot</mtext></msub>
+                <mo>=</mo>
+                <mn>1</mn>
+                <mo>-</mo>
+                <mfrac
+                  ><msub><mi>T</mi><mi>C</mi></msub
+                  ><msub><mi>T</mi><mi>H</mi></msub></mfrac
+                >
+              </mrow>
+            </math>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form de Parâmetros -->
+      <form method="GET" class="box" style="margin-bottom: 20px">
+        <div
+          style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center"
+        >
+          <label
+            ><b>T_Fria (K):</b> <input type="number" name="tc" value="{{ tc }}"
+          /></label>
+          <label
+            ><b>T_Quente (K):</b>
+            <input type="number" name="th" value="{{ th }}"
+          /></label>
+          <label
+            ><b>Calor Q (J):</b> <input type="number" name="q" value="{{ q }}"
+          /></label>
+          <label
+            ><b>Trabalho W (J):</b>
+            <input type="number" name="w" value="{{ w }}"
+          /></label>
+          <button type="submit">Simular Motor</button>
+        </div>
+      </form>
+
+      <!-- Painel de Resultados -->
+      <div class="grid">
+        <div class="box">
+          <h2>📊 Resultados do Motor</h2>
+          <p>Variação de Energia Interna (ΔU): <b>{{ delta_u }} J</b></p>
+          <p>Rendimento Real (η): <b>{{ rendimento_real }}%</b></p>
+          <p>
+            Limite do Ciclo de Carnot (η_max):
+            <b style="color: #facc15">{{ rendimento_carnot }}%</b>
+          </p>
+        </div>
+
+        <div class="box">
+          <h2>🧪 Validação de Caso de Teste</h2>
+          <p><b>Teste de Violação da 2ª Lei:</b></p>
+          {% if teste_valido %}
+          <p class="status-pass">
+            ✅ APROVADO: O rendimento real ({{ rendimento_real }}%) respeita o
+            limite teórico de Carnot ({{ rendimento_carnot }}%).
+          </p>
+          {% else %}
+          <p class="status-fail">
+            ❌ REPROVADO: Impossível! O rendimento real supera o limite teórico
+            de Carnot. Ajuste os valores de Q e W.
+          </p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
